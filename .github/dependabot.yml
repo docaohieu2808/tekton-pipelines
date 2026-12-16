@@ -1,12 +1,12 @@
-# Keeps the pinned actions current. Actions stay pinned to commit SHAs; Dependabot moves them.
-# Image tags and Tekton versions inside the manifests are bumped by hand (they are pinned
-# deliberately and the weekly CI run shows when they stop working).
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
-updates:
-  - package-ecosystem: github-actions
-    directory: /
+multi-ecosystem-groups:
+  all-dependencies:
     schedule:
-      interval: weekly
-    groups:
-      actions:
-        patterns: ["*"]
+      interval: monthly
+updates:
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
